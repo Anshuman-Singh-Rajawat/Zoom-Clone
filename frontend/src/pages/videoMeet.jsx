@@ -128,7 +128,7 @@ export default function VideoMeetComponent() {
               socketRef.current.emit(
                 "signal",
                 id,
-                JSON.stringify({ sdp: connections[id].localDescription })
+                JSON.stringify({ sdp: connections[id].localDescription }),
               );
             })
             .catch((e) => console.log(e));
@@ -163,13 +163,13 @@ export default function VideoMeetComponent() {
                     socketRef.current.emit(
                       "signal",
                       id,
-                      JSON.stringify({ sdp: connections[id].localDescription })
+                      JSON.stringify({ sdp: connections[id].localDescription }),
                     );
                   })
                   .catch((e) => console.log(e));
               });
             }
-          })
+          }),
       );
     } catch (e) {
       console.log(e);
@@ -242,7 +242,7 @@ export default function VideoMeetComponent() {
                         fromId,
                         JSON.stringify({
                           sdp: connections[fromId].localDescription,
-                        })
+                        }),
                       );
                     })
                     .catch((e) => console.log(e));
@@ -292,7 +292,7 @@ export default function VideoMeetComponent() {
       socketRef.current.on("user-joined", (id, clients) => {
         clients.forEach((socketListId) => {
           connections[socketListId] = new RTCPeerConnection(
-            peerConfigConnections
+            peerConfigConnections,
           );
 
           connections[socketListId].onicecandidate = (event) => {
@@ -300,7 +300,7 @@ export default function VideoMeetComponent() {
               socketRef.current.emit(
                 "signal",
                 socketListId,
-                JSON.stringify({ ice: event.candidate })
+                JSON.stringify({ ice: event.candidate }),
               );
             }
           };
@@ -308,14 +308,14 @@ export default function VideoMeetComponent() {
           connections[socketListId].onaddstream = (event) => {
             setVideos((prevVideos) => {
               const videoExists = prevVideos.find(
-                (video) => video.socketId === socketListId
+                (video) => video.socketId === socketListId,
               );
               let updatedVideos;
               if (videoExists) {
                 updatedVideos = prevVideos.map((video) =>
                   video.socketId === socketListId
                     ? { ...video, stream: event.stream }
-                    : video
+                    : video,
                 );
               } else {
                 updatedVideos = [
@@ -360,7 +360,9 @@ export default function VideoMeetComponent() {
                     socketRef.current.emit(
                       "signal",
                       id2,
-                      JSON.stringify({ sdp: connections[id2].localDescription })
+                      JSON.stringify({
+                        sdp: connections[id2].localDescription,
+                      }),
                     );
                   })
                   .catch((e) => console.log(e));
@@ -414,7 +416,7 @@ export default function VideoMeetComponent() {
             socketRef.current.emit(
               "signal",
               id,
-              JSON.stringify({ sdp: connections[id].localDescription })
+              JSON.stringify({ sdp: connections[id].localDescription }),
             );
           })
           .catch((e) => console.log(e));
@@ -440,7 +442,7 @@ export default function VideoMeetComponent() {
           localVideoRef.current.srcObject = window.localStream;
 
           getUserMedia();
-        })
+        }),
     );
   };
 

@@ -19,7 +19,9 @@ app.use(express.urlencoded({ limit: "40kb", extended: true }));
 app.use("/api/v1/users", userRoutes);
 
 const start = async () => {
-  await mongoose.connect(process.env.MONGO_URL);
+  await mongoose.connect(
+    "mongodb+srv://anshumansinghrajawat0_db_user:qfZoYjuZzcS71snb@zoomclonecluster.dv6dc0x.mongodb.net/",
+  );
   console.log(`MongoDB connection successful`);
   server.listen(app.get("port"), () => {
     console.log("listening to port 8000");

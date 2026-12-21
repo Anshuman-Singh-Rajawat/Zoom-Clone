@@ -19,14 +19,25 @@ function HomeComponent() {
   return (
     <>
       <div className="navbar">
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <h2>Apna Video Call</h2>
+        <div
+          style={{ display: "flex", alignItems: "center", cursor: "pointer" }}
+        >
+          <h2
+            onClick={() => {
+              navigate("/");
+            }}
+          >
+            Apna VideoCall
+          </h2>
         </div>
-        <div style={{ display: "flex", alignItems: "center" }}>
+        <div
+          style={{ display: "flex", alignItems: "center", cursor: "pointer" }}
+        >
           <IconButton
             onClick={() => {
               navigate("/history");
             }}
+            style={{ paddingRight: "1px" }}
           >
             <RestoreIcon />
           </IconButton>
@@ -36,6 +47,7 @@ function HomeComponent() {
               localStorage.removeItem("token");
               navigate("/auth");
             }}
+            style={{ marginLeft: "8px" }}
           >
             Logout
           </Button>
