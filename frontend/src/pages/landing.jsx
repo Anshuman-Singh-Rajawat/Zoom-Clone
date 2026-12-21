@@ -9,7 +9,9 @@ function LandingPage() {
     <div className="landingPageContainer">
       <nav>
         <div className="navHeader">
-          <h2>Apna Video Call</h2>
+          <h2 onClick={() => {
+              router("/");
+          }}>Apna Video Call</h2>
         </div>
         <div className="navlist">
           <p
