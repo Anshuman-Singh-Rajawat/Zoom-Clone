@@ -8,13 +8,14 @@ function LandingPage() {
   return (
     <div className="landingPageContainer">
       <nav>
-        <div
-          className="navHeader"
-          onClick={() => {
-            router("/");
-          }}
-        >
-          <h2>Apna VideoCall</h2>
+        <div className="navHeader">
+          <h2
+            onClick={() => {
+              router("/");
+            }}
+          >
+            Apna VideoCall
+          </h2>
         </div>
         <div className="navlist">
           <p
